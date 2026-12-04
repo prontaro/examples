@@ -1,0 +1,13 @@
+{
+  "name": "prontaro-vercel-edge",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  },
+  "private": true,
+  "version": "1.0.0",
+  "type": "module"
+}

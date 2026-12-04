@@ -1,0 +1,3 @@
+name = "prontaro-egress-check"
+main = "src/index.ts"
+compatibility_date = "2026-12-04"

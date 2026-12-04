@@ -1,0 +1,21 @@
+name: Check static outbound IP
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - id: egress
+        uses: prontaro/setup-static-ip@v1
+        with:
+          proxy-url: ${{ secrets.PRONTARO_PROXY_URL }}
+          ip: ${{ vars.PRONTARO_IP }}
+      - name: Call allowlisted partner through the proxy
+        env:
+          HTTPS_PROXY: ${{ secrets.PRONTARO_PROXY_URL }}
+          HTTP_PROXY: ${{ secrets.PRONTARO_PROXY_URL }}
+          NODE_USE_ENV_PROXY: '1'
+        run: |
+          export https_proxy="$HTTPS_PROXY" http_proxy="$HTTP_PROXY"
+          curl -fsS https://ip.prontaro.net/

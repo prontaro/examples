@@ -1,0 +1,22 @@
+name: Forward to a private service
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    steps:
+      - id: tunnel
+        uses: prontaro/setup-static-ip@v1
+        with:
+          token: ${{ secrets.PRONTARO_KEY }}
+          ip: ${{ vars.PRONTARO_IP }}
+          target: ip.prontaro.net:443
+          local-port: '15432'
+      - name: Confirm TLS over local forward
+        shell: bash
+        env:
+          LOCAL_ADDRESS: ${{ steps.tunnel.outputs.local-address }}
+        run: curl -fsS --connect-to "ip.prontaro.net:443:$LOCAL_ADDRESS" https://ip.prontaro.net/
+      # For a private DB, set target: db.example.com:5432 and run your migration
+      # against 127.0.0.1:15432 in the next step. Keep DB secrets on that step.
